@@ -4,7 +4,7 @@ var CONFIG = {
   data: "2027-11-14T10:00:00-03:00",
   whatsapp: "558698218742",
   endereco: "Grillé Eventos, R. Juiz João Almeida, 2083, Horto, Teresina - PI",
-  siteNoivos: "#",
+  siteNoivos: "index2.html",
   listaPresentes: "https://noivos.casar.com/raislane-e-marcelo#/one-page/_start",
   volume: 0.45
 };
