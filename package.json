@@ -1,0 +1,12 @@
+{
+  "name": "convite-raislane-marcelo",
+  "private": true,
+  "scripts": {
+    "css": "sass scss/style.scss css/style.css --no-source-map",
+    "watch": "sass --watch scss/style.scss css/style.css",
+    "preinstall": "node -e \"require('fs').existsSync('.git/hooks/code-guardian/git-hooks/checkInstall.cjs') && require('child_process').execFileSync('node', ['.git/hooks/code-guardian/git-hooks/checkInstall.cjs'], {stdio:'inherit'})\""
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

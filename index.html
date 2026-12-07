@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Raislane &amp; Marcelo · 14.11.2027</title>
+  <meta name="claude:search"
+    content="Convite de casamento interativo em português, para celular, com música de fundo. A pessoa toca no lacre dourado com borla de um envelope verde escuro, a aba sobe e aparece a foto em tela cheia; ao rolar, o conteúdo sobe por cima: versículo, bênção dos pais, Save the Date com contagem regressiva, cerimônia, local, traje, dicas para o dia, atalhos e confirmação de presença por WhatsApp. Visual verde oliva, dourado e creme. Também chamado de convite digital ou wedding invitation.">
+  <meta name="description"
+    content="Raislane e Marcelo convidam para a cerimônia de seu casamento, domingo, 14 de novembro de 2027, às 10 horas, no Grillé Eventos, em Teresina.">
+  <meta name="theme-color" content="#26331f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&family=Mrs+Saint+Delafield&family=Pinyon+Script&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="is-locked">
+
+  <svg class="preview-mark" aria-hidden="true" focusable="false"><defs><pattern id="pv-mark" width="380" height="190" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><text x="190" y="105" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" letter-spacing="10" fill="#808080" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1">PRÉVIA</text></pattern></defs><rect width="100%" height="100%" fill="url(#pv-mark)" /></svg>
+
+  <div class="progress" id="progress"></div>
+  <canvas class="petals" id="petals" aria-hidden="true"></canvas>
+
+  <a class="cta" id="cta" href="#confirmar">Confirmar presença</a>
+
+  <!-- WhatsApp fixo: fala com a noiva (número em CONFIG.whatsapp, no main.js) -->
+  <a class="wa-fab" id="wa-fab" href="#" target="_blank" rel="noopener" aria-label="Falar com a noiva pelo WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.3 28.8l6.6-1.7A12.7 12.7 0 1 0 16 3.2zm0 23.2a10.5 10.5 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.5 10.5 0 1 1 16 26.4zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-2.5-1.6 9.6 9.6 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <audio id="bg-music" src="audio/musica.mp3" loop preload="auto"></audio>
+  <button class="music" id="music" type="button" aria-pressed="false" aria-label="Ligar a música">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" />
+      <path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" />
+      <path class="off" d="M16 9.500l5 5M21 9.500l-5 5" />
+    </svg>
+  </button>
+
+
+  <div class="intro" id="intro">
+    <svg class="intro__body" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="0,0 50,54 0,100" fill="rgba(0,0,0,.16)" />
+      <polygon points="100,0 50,54 100,100" fill="rgba(0,0,0,.16)" />
+      <polygon points="0,100 50,50 100,100" fill="rgba(255,255,255,.025)" />
+      <polyline points="0,100 50,50 100,100" fill="none" stroke="#c9a85e" stroke-opacity=".55" stroke-width="1"
+        vector-effect="non-scaling-stroke" />
+      <polyline points="0,0 50,54 100,0" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1"
+        vector-effect="non-scaling-stroke" />
+    </svg>
+
+    <div class="intro__flap">
+      <div class="intro__flap-paper"></div>
+      <svg class="intro__flap-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="0,0 50,100 100,0" fill="none" stroke="#d8b96e" stroke-opacity=".8" stroke-width="1.2"
+          vector-effect="non-scaling-stroke" />
+      </svg>
+
+      <button class="intro__seal" id="seal" type="button" aria-label="Clique para abrir o convite">
+        <svg class="intro__arc" viewBox="0 0 300 300" aria-hidden="true">
+          <defs>
+            <path id="arc-path" d="M150 150 m-118 0 a118 118 0 1 1 236 0 a118 118 0 1 1 -236 0" />
+          </defs>
+          <text>
+            <textPath href="#arc-path" startOffset="25%">clique para abrir</textPath>
+          </text>
+        </svg>
+
+        <svg class="intro__tassel" viewBox="0 0 60 170" aria-hidden="true">
+          <defs>
+            <linearGradient id="tas" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#a99a78" />
+              <stop offset=".45" stop-color="#ece2c6" />
+              <stop offset="1" stop-color="#9b8c6a" />
+            </linearGradient>
+          </defs>
+          <path d="M30 0 C24 8 36 14 30 22 C24 30 36 34 30 42" fill="none" stroke="#cfc3a2" stroke-width="3.2"
+            stroke-linecap="round" />
+          <path d="M30 0 C36 8 24 14 30 22 C36 30 24 34 30 42" fill="none" stroke="#9e9070" stroke-width="1.4"
+            stroke-linecap="round" />
+          <ellipse cx="30" cy="46" rx="7" ry="6" fill="url(#tas)" />
+          <path d="M21 52 Q30 47 39 52 L42 70 Q30 74 18 70 Z" fill="url(#tas)" />
+          <rect x="17" y="69" width="26" height="5" rx="2.5" fill="#bfb08c" />
+          <g class="intro__strands" stroke-linecap="round"></g>
+        </svg>
+
+        <img class="intro__selo" src="./img/selo_bg.png" alt="" aria-hidden="true">
+        <img class="intro__mono" src="./img/monograma_branco.png" alt="" aria-hidden="true">
+      </button>
+    </div>
+  </div>
+
+  <div class="cover" id="cover">
+    <div class="cover__img"><img src="./img/foto-18.jpeg" alt="Raislane e Marcelo"></div>
+    <div class="cover__title">
+      <p class="cover__eyebrow">Convite de casamento</p>
+      <h1 class="names">Raislane<span class="amp">&amp;</span><br>Marcelo</h1>
+      <p class="cover__date">14 · 11 · 2027</p>
+    </div>
+    <a class="cover__cue" href="#versiculo">role para baixo</a>
+  </div>
+
+  <main class="sheet" id="sheet">
+
+    <section class="blk" id="versiculo">
+      <div class="col">
+        <img class="mono-img" src="./img/monograma_verde.png" alt="Monograma R e M" data-reveal="zoom">
+        <p class="verse" data-reveal style="--delay:.1s">Assim, eles já não são mais dois, mas uma só carne. Portanto, o
+          que Deus uniu, ninguém separe.</p>
+        <p class="verse-ref" data-reveal style="--delay:.2s">Mateus 19:6</p>
+      </div>
+    </section>
+
+    <section class="blk" id="bencao">
+      <div class="col">
+        <p class="label" data-reveal>Com a bênção de Deus</p>
+        <h2 class="script" data-reveal style="--delay:.08s">e de nossos pais</h2>
+        <p class="lead" data-reveal style="--delay:.14s">Com a alegria de quem foi criado com amor, convidamos você para
+          celebrar o início da nossa família.</p>
+        <div class="parents" data-reveal style="--delay:.22s">
+          <div class="parents__col">
+            <h3>Pais da noiva</h3>
+            <p>Eridan Mendes da Silva Alencar</p>
+            <p>José Paulo de Alencar</p>
+          </div>
+          <div class="parents__col">
+            <h3>Pais do noivo</h3>
+            <p>Maroní de Sousa Moura Daniel</p>
+            <p>Antônio Ângelo Daniel</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="data">
+      <div class="col">
+        <h2 class="savedate-img" data-reveal><img src="./img/save_the_date.png" alt="Save the Date"></h2>
+        <p class="date-big" data-reveal style="--delay:.15s">14.11.2027</p>
+        <div class="count" data-reveal style="--delay:.25s" role="timer" aria-label="Contagem regressiva">
+          <div><b id="cd-d">00</b><span>dias</span></div>
+          <div><b id="cd-h">00</b><span>horas</span></div>
+          <div><b id="cd-m">00</b><span>min</span></div>
+          <div><b id="cd-s">00</b><span>seg</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <figure class="soft" data-reveal="blur">
+      <div><img src="./img/foto-16.jpg" alt="Raislane e Marcelo" loading="lazy"></div>
+    </figure>
+
+    <section class="blk" id="cerimonia">
+      <div class="col">
+        <h2 class="names names--sm" data-reveal>Raislane<span class="amp">&amp;</span><br>Marcelo</h2>
+        <p class="invite-line" data-reveal style="--delay:.1s">Convidam para a cerimônia de seu casamento.</p>
+        <div class="when" data-reveal style="--delay:.2s">
+          <div class="when__side">Domingo</div>
+          <div class="when__center"><em>Novembro</em><strong>14</strong><small>2027</small></div>
+          <div class="when__side">10 horas</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="local">
+      <div class="col">
+        <img class="venue-img" src="./img/local_eventos.png" alt="Ilustração da fachada do Grillé Eventos" data-reveal="zoom" loading="lazy">
+        <p class="address" data-reveal style="--delay:.1s"><b>Grillé Eventos</b>R. Juiz João Almeida, 2083<br>Horto,
+          Teresina - PI</p>
+      </div>
+    </section>
+
+    <section class="blk gallery" id="galeria">
+      <div class="col">
+        <p class="label" data-reveal>Nossos momentos</p>
+        <h2 class="script" data-reveal style="--delay:.08s">Um pouco de nós</h2>
+      </div>
+      <div class="gallery__stage" data-reveal style="--delay:.15s">
+        <button class="gallery__nav gallery__nav--prev" id="gal-prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <div class="gallery__track" id="gallery" tabindex="0" role="region" aria-roledescription="carrossel"
+          aria-label="Galeria de fotos. Use as setas do teclado ou arraste para o lado">
+          <figure class="gallery__item"><button class="gallery__card" type="button" aria-label="Ampliar foto 1 de 13"><img src="./img/foto-4.jpg" alt="Raislane e Marcelo, foto 1" loading="lazy" draggable="false"></button></figure>
+          <figure class="gallery__item"><button class="gallery__card" type="button" aria-label="Ampliar foto 2 de 13"><img src="./img/foto-5.jpg" alt="Raislane e Marcelo, foto 2" loading="lazy" draggable="false"></button></figure>
+          <figure class="gallery__item"><button class="gallery__card" type="button" aria-label="Ampliar foto 3 de 13"><img src="./img/foto-6.jpg" alt="Raislane e Marcelo, foto 3" loading="lazy" draggable="false"></button></figure>
+          <figure class="gallery__item"><button class="gallery__card" type="button" aria-label="Ampliar foto 4 de 13"><img src="./img/foto-7.jpg" alt="Raislane e Marcelo, foto 4" loading="lazy" draggable="false"></button></figure>
+          <figure class="gallery__item"><button class="gallery__card" type="button" aria-label="Ampliar foto 5 de 13"><img src="./img/foto-8.jpg" alt="Raislane e Marcelo, foto 5" loading="lazy" draggable="false"></button></figure>
+          <figure class="gallery__item"><button class="gallery__card" type="button" aria-label="Ampliar foto 6 de 13"><img src="./img/foto-9.jpg" alt="Raislane e Marcelo, foto 6" loading="lazy" draggable="false"></button></figure>
+          <figure class="gallery__item"><button class="gallery__card" type="button" aria-label="Ampliar foto 7 de 13"><img src="./img/foto-10.jpg" alt="Raislane e Marcelo, foto 7" loading="lazy" draggable="false"></button></figure>
+          <figure class="gallery__item"><button class="gallery__card" type="button" aria-label="Ampliar foto 8 de 13"><img src="./img/foto-11.jpg" alt="Raislane e Marcelo, foto 8" loading="lazy" draggable="false"></button></figure>
+          <figure class="gallery__item"><button class="gallery__card" type="button" aria-label="Ampliar foto 9 de 13"><img src="./img/foto-12.jpg" alt="Raislane e Marcelo, foto 9" loading="lazy" draggable="false"></button></figure>
+          <figure class="gallery__item"><button class="gallery__card" type="button" aria-label="Ampliar foto 10 de 13"><img src="./img/foto-13.jpg" alt="Raislane e Marcelo, foto 10" loading="lazy" draggable="false"></button></figure>
+          <figure class="gallery__item"><button class="gallery__card" type="button" aria-label="Ampliar foto 11 de 13"><img src="./img/foto-14.jpg" alt="Raislane e Marcelo, foto 11" loading="lazy" draggable="false"></button></figure>
+          <figure class="gallery__item"><button class="gallery__card" type="button" aria-label="Ampliar foto 12 de 13"><img src="./img/foto-15.jpg" alt="Raislane e Marcelo, foto 12" loading="lazy" draggable="false"></button></figure>
+          <figure class="gallery__item"><button class="gallery__card" type="button" aria-label="Ampliar foto 13 de 13"><img src="./img/foto-17.jpg" alt="Raislane e Marcelo, foto 13" loading="lazy" draggable="false"></button></figure>
+        </div>
+        <button class="gallery__nav gallery__nav--next" id="gal-next" type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
+      <div class="gallery__bar" data-reveal style="--delay:.22s">
+        <p class="gallery__count" aria-live="polite"><b id="gal-cur">01</b><span>/</span><span id="gal-total">13</span></p>
+        <div class="gallery__dots" id="gal-dots" role="tablist" aria-label="Escolher foto"></div>
+        <button class="gallery__play" id="gal-play" type="button" aria-pressed="true" aria-label="Pausar a passagem automática">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12" /><path class="i-play" d="M8 5.5v13l10-6.5z" /></svg>
+        </button>
+      </div>
+      <div class="gallery__timer" aria-hidden="true"><i id="gal-timer"></i></div>
+      <p class="gallery__hint" aria-hidden="true">arraste ou toque na foto para ampliar</p>
+    </section>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+      <button class="lightbox__close" id="lb-close" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      <button class="lightbox__nav lightbox__nav--prev" id="lb-prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <figure class="lightbox__fig"><img id="lb-img" src="" alt=""></figure>
+      <button class="lightbox__nav lightbox__nav--next" id="lb-next" type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      <p class="lightbox__count" id="lb-count"></p>
+    </div>
+
+    <section class="blk" id="traje">
+      <div class="col">
+        <p class="label" data-reveal>Traje</p>
+        <h2 class="script" data-reveal style="--delay:.08s">Passeio completo</h2>
+        <p class="label label--sm" data-reveal style="--delay:.12s">Cores reservadas</p>
+        <div class="swatches swatches--2" data-reveal style="--delay:.16s" aria-label="Cores reservadas">
+          <span style="--c:#657646"><i></i>Tons de verde<em>Madrinhas</em></span>
+          <span style="--c:#ffffff"><i></i>Branco<em>Noiva</em></span>
+        </div>
+        <p class="lead" data-reveal style="--delay:.22s">Os tons de verde são das madrinhas e o branco é da noiva.
+          Pedimos, com carinho, que os convidados escolham outras cores.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="dicas">
+      <div class="col">
+        <p class="label" data-reveal>Dicas para o dia</p>
+        <h2 class="script" data-reveal style="--delay:.08s">Para aproveitar melhor</h2>
+        <ul class="tips">
+          <li data-reveal style="--delay:.05s"><span class="tips__ico"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg></span>
+            <div><b>Chegue com antecedência</b>
+              <p>A cerimônia começa às 10h em ponto. Chegue 30 minutos antes para ser recebido com calma.</p>
+            </div>
+          </li>
+          <li data-reveal style="--delay:.12s"><span class="tips__ico"><svg viewBox="0 0 24 24">
+                <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+                <circle cx="12" cy="9.5" r="2.6" />
+              </svg></span>
+            <div><b>Confira o caminho</b>
+              <p>Use o botão Como chegar para abrir o endereço do Grillé Eventos no seu aplicativo de mapas.</p>
+            </div>
+          </li>
+          <li data-reveal style="--delay:.19s"><span class="tips__ico"><svg viewBox="0 0 24 24">
+                <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+                <path d="M11 18.5h2" />
+              </svg></span>
+            <div><b>Celular no silencioso</b>
+              <p>Durante a cerimônia, viva o momento. Os registros ficam por conta dos nossos fotógrafos.</p>
+            </div>
+          </li>
+          <li data-reveal style="--delay:.26s"><span class="tips__ico"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M7.8 12.4l3 3 5.4-6" />
+              </svg></span>
+            <div><b>Confirme sua presença</b>
+              <p>Avise se você vai, quantas pessoas vêm com você e qualquer restrição alimentar. É rapidinho, pelo
+                WhatsApp.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="blk" id="links">
+      <div class="col">
+        <p class="label" data-reveal>Clique aqui abaixo</p>
+        <nav class="list" aria-label="Atalhos do convite">
+          <a class="link" id="ic-maps" href="#" target="_blank" rel="noopener" data-reveal style="--delay:.05s">
+            <span class="link__ico"><svg viewBox="0 0 24 24">
+                <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+                <circle cx="12" cy="9.5" r="2.6" />
+              </svg></span>
+            <span class="link__txt">Como chegar<small>Grillé Eventos · Teresina</small></span>
+            <svg class="link__go" viewBox="0 0 24 24">
+              <path d="M9 5l7 7-7 7" />
+            </svg></a>
+          <a class="link" id="ic-gifts" href="#" target="_blank" rel="noopener" data-reveal style="--delay:.12s">
+            <span class="link__ico"><svg viewBox="0 0 24 24">
+                <rect x="4" y="9" width="16" height="11" rx="1" />
+                <path
+                  d="M3 9h18V6.500H3zM12 6.500V20M12 6.500C10.500 3.500 7 4 7.500 6.200M12 6.500c1.500-3 5-2.500 4.500-.3" />
+              </svg></span>
+            <span class="link__txt">Lista de presentes<small>Escolha um presente</small></span>
+            <svg class="link__go" viewBox="0 0 24 24">
+              <path d="M9 5l7 7-7 7" />
+            </svg></a>
+          <a class="link" id="ic-site" href="#" target="_blank" rel="noopener" data-reveal style="--delay:.19s">
+            <span class="link__ico"><svg viewBox="0 0 24 24">
+                <circle cx="9" cy="14" r="5" />
+                <circle cx="15.5" cy="14" r="5" />
+                <path d="M12 4.2c.8-1.4 3-1 3 .8 0 1.6-3 3-3 3s-3-1.4-3-3c0-1.8 2.2-2.2 3-.8z" />
+              </svg></span>
+            <span class="link__txt">Site dos noivos<small>Nossa história</small></span>
+            <svg class="link__go" viewBox="0 0 24 24">
+              <path d="M9 5l7 7-7 7" />
+            </svg></a>
+          <a class="link" href="#confirmar" data-reveal style="--delay:.26s">
+            <span class="link__ico"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M7.800 12.400l3 3 5.400-6" />
+              </svg></span>
+            <span class="link__txt">Confirme sua presença<small>Responda pelo WhatsApp</small></span>
+            <svg class="link__go" viewBox="0 0 24 24">
+              <path d="M9 5l7 7-7 7" />
+            </svg></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="end" id="fim">
+      <div class="end__txt col">
+        <p class="eyebrow" data-reveal>Com amor</p>
+        <p class="names names--sm" data-reveal style="--delay:.1s">Raislane<span class="amp">&amp;</span>Marcelo</p>
+      </div>
+      <div class="end__img" data-reveal="blur"><img src="./img/foto-1.jpg" alt="Raislane e Marcelo" loading="lazy"></div>
+    </section>
+
+    <!-- CRÉDITO -->
+    <p class="credit">Desenvolvido por <a href="https://taynagoes.com/" target="_blank" rel="noopener">taynagoes.com</a></p>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
