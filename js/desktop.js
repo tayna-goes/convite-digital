@@ -1,19 +1,15 @@
-/* =========================================================
-   Site Raislane & Marcelo (versão desktop, index2.html)
-   Edite só este bloco para trocar dados e links.
-   ========================================================= */
+
 var CONFIG = {
   noivos: "Raislane e Marcelo",
-  data: "2027-11-14T10:00:00-03:00",      // data e hora da cerimônia
-  duracaoHoras: 3,                         // duração usada no lembrete da agenda
-  whatsapp: "558698218742",               // WhatsApp da noiva: 55 + DDD + número
+  data: "2027-11-14T10:00:00-03:00",
+  duracaoHoras: 3,
+  whatsapp: "558698218742",
   local: "Grillé Eventos",
   endereco: "Grillé Eventos, R. Juiz João Almeida, 2083, Horto, Teresina - PI",
-  listaPresentes: "https://noivos.casar.com/raislane-e-marcelo#/one-page/_start",                     // coloque o link da lista de presentes
+  listaPresentes: "https://noivos.casar.com/raislane-e-marcelo#/one-page/_start",
   volume: 0.45
 };
 
-// fotos da galeria, na ordem em que aparecem
 var FOTOS = [
   "foto-1.jpg", "foto-2.jpg", "foto-3.jpg", "foto-4.jpg", "foto-5.jpg", "foto-6.jpg",
   "foto-7.jpg", "foto-8.jpg", "foto-9.jpg", "foto-10.jpg", "foto-11.jpg", "foto-12.jpg",
@@ -27,7 +23,6 @@ var FOTOS = [
   function $(id) { return document.getElementById(id); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
-  /* ---------- links ---------- */
   var q = encodeURIComponent(CONFIG.endereco);
   $("maps-link").href = "https://www.google.com/maps/search/?api=1&query=" + q;
   $("waze-link").href = "https://waze.com/ul?q=" + q + "&navigate=yes";
@@ -36,7 +31,6 @@ var FOTOS = [
   $("wa-fab").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" +
     encodeURIComponent("Olá, Raislane! Vi o site do casamento e queria falar com você.");
 
-  /* ---------- salvar na agenda ---------- */
   (function () {
     var ini = new Date(CONFIG.data), fim = new Date(ini.getTime() + CONFIG.duracaoHoras * 3600000);
     function utc(d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
@@ -56,7 +50,6 @@ var FOTOS = [
     $("cal-ics").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
   })();
 
-  /* ---------- menu: fica sólido ao rolar, marca a seção atual, gaveta no celular ---------- */
   var nav = $("nav"), toggle = $("nav-toggle"), links = $("nav-links");
   function fecharMenu() {
     nav.classList.remove("is-menu");
@@ -98,7 +91,6 @@ var FOTOS = [
   onScroll();
   toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
 
-  /* ---------- galeria em mosaico ---------- */
   var masonry = $("masonry");
   FOTOS.forEach(function (f, i) {
     var b = document.createElement("button");
@@ -112,7 +104,6 @@ var FOTOS = [
     masonry.appendChild(b);
   });
 
-  /* ---------- revelar ao rolar ---------- */
   var els = document.querySelectorAll("[data-reveal]");
   if (!("IntersectionObserver" in window) || reduce) {
     [].forEach.call(els, function (el) { el.classList.add("is-in"); });
@@ -123,7 +114,6 @@ var FOTOS = [
     [].forEach.call(els, function (el) { io.observe(el); });
   }
 
-  /* ---------- foto ampliada ---------- */
   var lb = $("lightbox"), lbImg = $("lb-img"), lbAtual = 0, quemAbriu = null, x0 = null;
   function mostrar(i) {
     lbAtual = (i + FOTOS.length) % FOTOS.length;
@@ -171,7 +161,6 @@ var FOTOS = [
     if (Math.abs(dx) > 50) mostrar(lbAtual + (dx < 0 ? 1 : -1));
   });
 
-  /* ---------- contagem regressiva ---------- */
   var alvo = new Date(CONFIG.data).getTime();
   function tick() {
     var s = Math.max(0, Math.floor((alvo - Date.now()) / 1000));
@@ -183,7 +172,6 @@ var FOTOS = [
   tick();
   setInterval(tick, 1000);
 
-  /* ---------- música (só toca quando a pessoa pede) ---------- */
   var audio = $("bg-music"), music = $("music");
   music.addEventListener("click", function () {
     if (audio.paused) {
@@ -201,7 +189,6 @@ var FOTOS = [
     }
   });
 
-  /* ---------- confirmação de presença (WhatsApp) ---------- */
   var nome = $("nome"), recado = $("recado"), wa = $("wa"), msg = $("msg"), pessoas = 1;
   function texto() {
     var vai = $("sim").checked;
