@@ -540,10 +540,10 @@ svg {
 .blk + .blk::before {
   content: "";
   display: block;
-  width: 150px;
-  height: 28px;
+  width: 58px;
+  height: 48px;
   margin: calc(-1 * clamp(36px, 8vh, 84px) + 4px) auto 26px;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 40' fill='none' stroke='%23b8975a' stroke-width='1.2' stroke-linecap='round'><path d='M6 20 C60 8 150 32 214 20'/><g fill='%23b8975a' stroke='none'><ellipse cx='40' cy='13' rx='9' ry='3.6' transform='rotate(-28 40 13)'/><ellipse cx='62' cy='26' rx='9' ry='3.6' transform='rotate(30 62 26)'/><ellipse cx='86' cy='15' rx='9' ry='3.6' transform='rotate(-30 86 15)'/><circle cx='110' cy='27' r='4'/><ellipse cx='134' cy='25' rx='9' ry='3.6' transform='rotate(30 134 25)'/><ellipse cx='158' cy='14' rx='9' ry='3.6' transform='rotate(-28 158 14)'/><ellipse cx='182' cy='27' rx='9' ry='3.6' transform='rotate(28 182 27)'/></g></svg>") center / contain no-repeat;
+  background: url("../img/monograma_mini.png") center / contain no-repeat;
   opacity: 0.8;
 }
 

@@ -6,7 +6,7 @@ var CONFIG = {
   whatsapp: "558698218742",
   local: "Grillé Eventos",
   endereco: "Grillé Eventos, R. Juiz João Almeida, 2083, Horto, Teresina - PI",
-  listaPresentes: "https://noivos.casar.com/raislane-e-marcelo#/one-page/_start",
+  listaPresentes: "https://noivos.casar.com/raislane-e-marcelo",
   volume: 0.45
 };
 
@@ -189,44 +189,4 @@ var FOTOS = [
     }
   });
 
-  var nome = $("nome"), recado = $("recado"), wa = $("wa"), msg = $("msg"), pessoas = 1;
-  function texto() {
-    var vai = $("sim").checked;
-    var t = "Olá! Aqui é " + (nome.value.trim() || "[meu nome]") + ". ";
-    t += vai
-      ? "Confirmo minha presença no casamento de " + CONFIG.noivos + " (" + pessoas + (pessoas === 1 ? " pessoa" : " pessoas") + ")."
-      : "Infelizmente não poderei ir ao casamento de " + CONFIG.noivos + ", mas desejo toda a felicidade do mundo.";
-    if (recado.value.trim()) t += " " + recado.value.trim();
-    return t;
-  }
-  function atualizar() {
-    $("qtdBox").style.display = $("sim").checked ? "" : "none";
-    wa.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto());
-  }
-  function setPessoas(n) {
-    pessoas = Math.min(10, Math.max(1, n));
-    $("qtd-out").textContent = pessoas;
-    $("qtd-minus").disabled = pessoas <= 1;
-    $("qtd-plus").disabled = pessoas >= 10;
-    atualizar();
-  }
-  $("qtd-minus").addEventListener("click", function () { setPessoas(pessoas - 1); });
-  $("qtd-plus").addEventListener("click", function () { setPessoas(pessoas + 1); });
-  $("form").addEventListener("input", atualizar);
-  $("form").addEventListener("change", atualizar);
-  $("form").addEventListener("submit", function (e) { e.preventDefault(); });
-  setPessoas(1);
-  wa.addEventListener("click", function (e) {
-    if (!nome.value.trim()) { e.preventDefault(); msg.textContent = "Escreva seu nome para enviar a confirmação."; nome.focus(); return; }
-    msg.textContent = "Abrindo o WhatsApp com a mensagem pronta.";
-  });
-  $("copy").addEventListener("click", function () {
-    if (!nome.value.trim()) { msg.textContent = "Escreva seu nome para copiar a mensagem."; nome.focus(); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(texto()).then(
-        function () { msg.textContent = "Mensagem copiada. Cole no WhatsApp ou onde preferir."; },
-        function () { msg.textContent = "Não foi possível copiar. Selecione o texto e copie manualmente."; }
-      );
-    } else { msg.textContent = "Não foi possível copiar neste navegador."; }
-  });
 })();

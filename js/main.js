@@ -5,7 +5,7 @@ var CONFIG = {
   whatsapp: "558698218742",
   endereco: "Grillé Eventos, R. Juiz João Almeida, 2083, Horto, Teresina - PI",
   siteNoivos: "index2.html",
-  listaPresentes: "https://noivos.casar.com/raislane-e-marcelo#/one-page/_start",
+  listaPresentes: "https://noivos.casar.com/raislane-e-marcelo",
   volume: 0.45
 };
 
@@ -172,13 +172,13 @@ jQuery(function ($) {
   }).on("resize", onScroll);
   onScroll();
 
-  var $cta = $("#cta"), $rsvp = $("#confirmar"), $fim = $("#fim"), $links = $("#links");
+  var $cta = $("#cta"), $fim = $("#fim"), $links = $("#links");
   function inView($el) {
     var r = $el[0].getBoundingClientRect();
     return r.top < $win.height() * 0.85 && r.bottom > $win.height() * 0.15;
   }
   function ctaCheck() {
-    var show = $body.hasClass("is-open") && $win.scrollTop() > $win.height() * 0.9 && !inView($rsvp) && !inView($fim) && !inView($links);
+    var show = $body.hasClass("is-open") && $win.scrollTop() > $win.height() * 0.9 && !inView($fim) && !inView($links);
     $cta.toggleClass("is-show", show);
   }
   $win.on("scroll resize", ctaCheck);
@@ -187,13 +187,6 @@ jQuery(function ($) {
   $("#wa-fab").attr("href", "https://wa.me/" + CONFIG.whatsapp + "?text=" +
     encodeURIComponent("Olá, Raislane! Vi o convite do casamento e queria falar com você."));
 
-  var pessoas = 1;
-  function setPessoas(n) {
-    pessoas = Math.min(10, Math.max(1, n));
-    $("#qtd").val(pessoas); $("#qtd-out").text(pessoas);
-    $("#qtd-minus").prop("disabled", pessoas <= 1); $("#qtd-plus").prop("disabled", pessoas >= 10);
-    atualizar();
-  }
 
   (function () {
     if (reduce) return;
@@ -231,39 +224,6 @@ jQuery(function ($) {
     $("#cd-s").text(pad(s % 60));
   }
   tick(); setInterval(tick, 1000);
-
-  var $nome = $("#nome"), $qtd = $("#qtd"), $recado = $("#recado"), $wa = $("#wa"), $msg = $("#msg");
-  function texto() {
-    var vai = $("#sim").prop("checked");
-    var t = "Olá! Aqui é " + ($.trim($nome.val()) || "[meu nome]") + ". ";
-    t += vai
-      ? "Confirmo minha presença no casamento de " + CONFIG.noivos + " (" + $qtd.val() + ($qtd.val() === "1" ? " pessoa" : " pessoas") + ")."
-      : "Infelizmente não poderei ir ao casamento de " + CONFIG.noivos + ", mas desejo toda a felicidade do mundo.";
-    if ($.trim($recado.val())) t += " " + $.trim($recado.val());
-    return t;
-  }
-  function atualizar() {
-    $("#qtdBox").toggle($("#sim").prop("checked"));
-    $wa.attr("href", "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto()));
-  }
-  $("#qtd-minus").on("click", function () { setPessoas(pessoas - 1); });
-  $("#qtd-plus").on("click", function () { setPessoas(pessoas + 1); });
-  setPessoas(1);
-  $("#form").on("input change", atualizar).on("submit", function (e) { e.preventDefault(); });
-  atualizar();
-  $wa.on("click", function (e) {
-    if (!$.trim($nome.val())) { e.preventDefault(); $msg.text("Escreva seu nome para enviar a confirmação."); $nome.trigger("focus"); return; }
-    $msg.text("Abrindo o WhatsApp com a mensagem pronta.");
-  });
-  $("#copy").on("click", function () {
-    if (!$.trim($nome.val())) { $msg.text("Escreva seu nome para copiar a mensagem."); $nome.trigger("focus"); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(texto()).then(
-        function () { $msg.text("Mensagem copiada. Cole no WhatsApp ou onde preferir."); },
-        function () { $msg.text("Não foi possível copiar. Selecione o texto e copie manualmente."); }
-      );
-    } else { $msg.text("Não foi possível copiar neste navegador."); }
-  });
 
   (function () {
     var track = document.getElementById("gallery");
