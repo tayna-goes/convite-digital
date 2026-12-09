@@ -1,6 +1,6 @@
 
 $root = $PSScriptRoot
-$out  = Join-Path $root "convite-previa.pdf"
+$out  = Join-Path $root "convite.pdf"
 $tmp  = Join-Path $root "_pdf.html"
 $prof = Join-Path $env:TEMP "convite-pdf-perfil"
 

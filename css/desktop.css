@@ -1963,16 +1963,6 @@ body.lb-open {
   }
 }
 
-/* ---------- MARCA D'ÁGUA "PRÉVIA" (apagar quando o site for aprovado) ---------- */
-.preview-mark {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 300;
-  pointer-events: none;
-}
-
 /* ---------- crédito ---------- */
 .credit {
   position: relative;
